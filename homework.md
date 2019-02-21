@@ -57,3 +57,22 @@ less, cat, head, tail, wc, grep
 * 参考資料
     + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc201807-unix/blob/master/documents/4_format.pdf)
     + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc201807-unix/blob/master/documents/5_ngs.pdf)
+
+## RAN-seq パイプラインに関する宿題
+
+RNA-seq解析を含む論文を１つ取り上げ（なんでも良い）、Materials and Methods を読み、RNA-seqのインフォマティクス解析に使われているソフトウェアの名前を挙げなさい（大抵の場合複数）。そして、そのソフトウェアを以下のカテゴリーに分類しなさい。
+
+* 取り上げた論文情報
+* software の名前
+* software のカテゴリー
+  1. リードのマッピング
+  2. リード数のカウントや定量
+  3. 発現変動の統計的解析
+  4. 時系列解析
+  5. クラスタリング
+  6. ネットワーク解析
+  7. 機能エンリッチメント解析
+  8. de novo assembly
+  9. その他
+
+
