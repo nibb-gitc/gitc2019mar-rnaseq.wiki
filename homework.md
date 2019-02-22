@@ -32,7 +32,7 @@ less, cat, head, tail, wc, grep
 
 習熟度の目安としては、plotによる散布図の作製まで（印刷版Rコーステキスト p57-76上、PDF版Rコーステキスト p1-39に該当）は最低限マスターしておくこと。
 
-* [R入門（コーステキスト）](https://github.com/nibb-unix/gitc201807-unix/blob/master/documents/3_r.pdf) 
+* [R入門（コーステキスト）](https://github.com/nibb-unix/gitc201902-unix/blob/master/documents/3_R.pdf) 
 
 ## 統計学に関する宿題
 
