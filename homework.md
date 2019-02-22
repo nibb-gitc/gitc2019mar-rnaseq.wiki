@@ -56,7 +56,7 @@ less, cat, head, tail, wc, grep
     + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc201902-unix/blob/master/documents/4_NGSformat.pdf)
     + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc201902-unix/blob/master/documents/5_qual_tool.pdf)
 
-## RAN-seq パイプラインに関する宿題
+## RNA-seq パイプラインに関する宿題
 
 RNA-seq解析を含む論文を１つ取り上げ（なんでも良い）、Materials and Methods を読み、RNA-seqのインフォマティクス解析に使われているソフトウェアの名前を挙げなさい（大抵の場合複数）。そして、そのソフトウェアを以下のカテゴリーに分類しなさい。
 
