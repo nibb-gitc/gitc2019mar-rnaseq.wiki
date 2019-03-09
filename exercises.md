@@ -18,3 +18,4 @@
 
 * [[case1]] -- transcript-based RNA-seq (Trinity/eXpress/edgeR workflow)
 * [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)
+* [[case3]] -- transcript-based RNA-seq (Salmon/edgeR workflow)
