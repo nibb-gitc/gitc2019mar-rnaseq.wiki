@@ -75,6 +75,7 @@ NGS Informatics
 * [HISAT2] (https://ccb.jhu.edu/software/hisat2/index.shtml)
 * [StringTie] (http://www.ccb.jhu.edu/software/stringtie/)
 * [Trinity] (https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+* [Salmon] (https://combine-lab.github.io/salmon/)
 
 R
 * [R home] (http://cran.r-project.org/)
