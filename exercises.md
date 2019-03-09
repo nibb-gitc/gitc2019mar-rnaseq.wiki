@@ -11,6 +11,7 @@
 * [[ex9]] -- [advanced] Trinityによる de novo assembly
 * [[ex10]] -- Gene set analysis
 * [[ex11]] -- ErmineJ tutorial
+* [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon
 
 
 ## 実戦演習
