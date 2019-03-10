@@ -3,6 +3,7 @@
 * [[ex8]] -- NGS基礎復習問題集
 * [[ex3]] -- data import and visualization
 * [[ex4]] -- MA plot
+* [[ex16]] -- Volcano plot
 * [[ex2]] -- Transcript-based RNA-seq pipeline (mapping and counting)
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting)
 * [[ex5]] -- edgeR (classic)
