@@ -8,7 +8,7 @@
 
 多変量解析は R
 
-==== Data ====
+## Data
 
 (ファイルは、~/data/EX/prac3 以下　にある)
 
@@ -34,12 +34,13 @@ case3 ディレクトリをつくり、以下の解析はその下で作業し�
 $ mkdir case3
 $ cd case3
 
-==== Download Illumina sequences ====
+## Download Illumina sequences
 
 DRP004823_SRR_Acc_List.txt に書かれてあるaccession番号のNGSデータをNCBI SRA から取得したい。
 
 [DRP004823_SRR_Acc_List.txt]
-<code>
+
+```
 DRR168786
 DRR168787
 DRR168788
@@ -49,15 +50,16 @@ DRR168791
 DRR168792
 DRR168793
 DRR168794
-</code>
+```
 
 まず、NCBI SRAのウェブサイトでどのような情報が登録されているか、ウェブ上で確認してみよう。
 
 https://www.ncbi.nlm.nih.gov/sra/
 
 にアクセスし、DRR168786 などのアクセション番号を検索してみよう。
+情報をまとめると下記の通り。
 
-<code>
+```
 Run	        Library_Name  treatment
 ----------------------------------------
 DRR168786	2D_rep1       2D
@@ -70,44 +72,45 @@ DRR168792	2D2L_rep1     2D2L
 DRR168793	2D2L_rep2     2D2L
 DRR168794	2D2L_rep3     2D2L
 
-</code>
+```
 
 それでは、sratoolkit を使ってこれらのNGSデータをダウンロードしよう。
 
-<code>
+```sh
 prefetch -v DRR168786
-</code>
+```
 
 sraフォーマットのファイルがダウンロードされる。ダウンロードされたファイルは、sratoolkitのデフォルト設定では、~/ncbi/public/sra に保存される。
 
 9 file全てダウンロードしよう。ダウンロードが完了したらカレントディレクトリにコピーしよう。
 
-<code>
+```
 cp ~/ncbi/public/sra/DRR1687*.sra ./
-</code>
+```
 
 次に、sraフォーマットをfastqに変換しよう。
 
-<code>
+```
 fastq-dump --split-files --origfmt  DRR168786.sra
-</code>
+```
+
 今回はpaird-endライブラリなので、それぞれRead1, Read2のファイルが生成される。
 
   * DRR168786_1.fastq
   * DRR168786_2.fastq
 
-9 file全てについて、fastq変換をしよう。
+9 file全てについて、fastq変換をしよう。上記コマンドをDRR168786.sraの部分だけ変えて８回繰り返しても良いが、シェルスクリプトを使うと便利。
 
-<code>
+```bash
 for f in DRR1687*sra
 do
   fastq-dump --split-files --origfmt $f
 done
-</code>
+```
 
 seqkit の stats サブコマンドを使って生成されたfastqのシーケンス数などの基礎情報を取得する。
 
-<code>
+```
 seqkit stats DRR1687*fastq
 file               format  type  num_seqs     sum_len  min_len  avg_len  max_len
 DRR168786_1.fastq  FASTQ   DNA    477,502  36,290,152       76       76       76
@@ -128,40 +131,40 @@ DRR168793_1.fastq  FASTQ   DNA    564,622  42,911,272       76       76       76
 DRR168793_2.fastq  FASTQ   DNA    564,622  42,911,272       76       76       76
 DRR168794_1.fastq  FASTQ   DNA    460,199  34,975,124       76       76       76
 DRR168794_2.fastq  FASTQ   DNA    460,199  34,975,124       76       76       76
-</code>
+```
 
-==== Prepare reference transcripts ====
+## Prepare reference transcripts
 
 tarsncrtip-base RNA-seq パイプラインで、referenceに何を使うかはとても重要です。ここでは、JGIのPhytozome
 (https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つなので、得られた結果の解釈がgene単位でやりやすいためです。
 
-<code>
-
+```
 cp ~/data/EX/prac3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
 Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
-</code>
+```
 
 これでreferenceとreadsの両方が準備完了です。
 
-==== Salmon: alignment-free quantification ====
+## Salmon: alignment-free quantification
 
 build reference index
-<code>
+```
 salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx --type quasi -k 31
-</code>
+```
 
 quantification
 
 DRR168786の場合、
-<code>
+```
 salmon quant \
   -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx \
   -l A \
   -1 DRR168786_1.fastq -2 DRR168786_2.fastq \
   -o salmon_out_DRR168786
-</code>
+```
 
-9 reads 全て同様に解析する。salmon_out_DRR168786
+9 reads 全て同様に解析する。
+salmon_out_DRR168786
 salmon_out_DRR168787
 salmon_out_DRR168788
 salmon_out_DRR168789
@@ -175,15 +178,15 @@ salmon_out_DRR168794
 次にedgeR解析に持っていくために、カウントデータを抽出して一つのテーブルにまとめたい。
 quant.sf ファイルのNumReadsカラムのデータが必要なデータ。このカラムだけを取り出して、一つのテーブルにまとめる。いろんな方法が可能である。参考までにRubyのスクリプトを用意しておいた。
 
-  * abundance_estimates_to_matrix.rb [included in ~/data/EX/prac3/]
-  * abundance_estimates_to_matrix.rb.conf.yml
+* abundance_estimates_to_matrix.rb [included in ~/data/EX/prac3/]
+* abundance_estimates_to_matrix.rb.conf.yml
 
-<code>
+```
 ruby abundance_estimates_to_matrix.rb abundance_estimates_to_matrix.rb.conf.yml > salmon.matrix.txt
-</code>
+```
 
 output: salmon.matrix.txt
-<code>
+```
 (ヘッダ省略）
 # id    DRR168786       DRR168787       DRR168788       DRR168789       DRR168790       DRR168791
        DRR168792       DRR168793       DRR168794
@@ -191,14 +194,13 @@ AT1G01010.1     6.000   4.000   5.000   6.000   7.000   12.000  0.000   0.000   
 AT1G01020.1     2.000   3.000   10.000  7.000   11.000  6.000   7.000   4.000   3.000
 AT1G01030.1     2.000   1.000   0.000   2.000   2.000   0.000   0.000   0.000   0.000
 ...
-</code>
+```
 
-==== Analysis with edgeR ====
+## Analysis with edgeR
 
-=== Normalization ===
+### Normalization
 
-
-<code>
+```R
 library(edgeR)
 tab <- read.delim("salmon.matrix.txt", comment.char="#", row.names=1, head=F)
 colnames(tab) <- c("DRR168786", "DRR168787", "DRR168788", "DRR168789", "DRR168790", "DRR168791", "DRR168792", "DRR168793", "DRR168794")
@@ -217,55 +219,57 @@ DRR168791    4D   295835    1.0318780
 DRR168792  2D2L   478921    0.9354238
 DRR168793  2D2L   367523    0.9051940
 DRR168794  2D2L   321147    0.9211946
-</code>
+```
 
-=== MDS plot ===
+## MDS plot
 
 MDS plot はサンプル間の関係性を可視化する。これは unsupervised clustering（教師なしクラスタリング）の一種である。replicatesどうしが近くにクラスタリングされることが期待される。MDS plot は実験の妥当性の評価にも有用である。edgeRでは plotMDSコマンドでMDS plotを簡単に描くことができる。
 
-<code>
+```R
 plotMDS(dat)
-</code>
+```
 
-=== DEG analysis ===
+### DEG analysis
 
 GLMを用いて、ANOVA-likeな解析を行う。３つの実験条件でいずれかの条件で発現変動のある遺伝子を検出する。
 
-<code>
+```R
 design <- model.matrix(~treat)
 dat <- estimateDisp(dat, design)
 fit <- glmFit(dat, design)
 lrt <- glmLRT(fit, coef=2:3)
-</code>
+```
 
 
-<code>
+```R
 > d2 = as.data.frame(t(dat.deg.logcpm))
 > sampleTree = hclust(dist(d2), method="ward.D2")
 > plot(sampleTree, hang=0.05)
-</code>
+```
 
-=== heatmap ===
+## 多変量解析
+
+### heatmap
 
 ここではDEG上位200位までの遺伝子を使ってヒートマップを描いてみよう。
 
-<code>
+```R
 top200 <- topTags(lrt, n=200)
 logcpm <- cpm(dat, prior.count=1, log=TRUE)
 logcpm.top200 <- logcpm.top200 <- logcpm[rownames(top200$table), ]
 
 heatmapColors <- colorpanel(40, low="blue", high="yellow")
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none")
-</code>
+```
 
 {{:git2019a:prac3-heatmap1.png?600|}}
 
 heatmap.2のdefaultではクラスタリングにユークリッド距離が使われる。遺伝子のクラスタリングに相関係数 (Pearson correlation coefficient) を使って、ヒートマップ・クラスタリングをやり直してみよう。
 
-<code>
+```
 hcl.genes <- hclust(as.dist(1-cor(t(logcpm.top200))))
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none", Rowv=as.dendrogram(hcl.genes) )
-</code>
+```
 
 {{:git2019a:prac3-heatmap2.png?600|}}
 
@@ -273,7 +277,7 @@ heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none"
 
 さて、遺伝子の発現パターンは大まかにいくつに分類できるだろうか。ヒートマップとクラスタリングの樹形図を見ると３〜５がリーズナブルなグループ数に見える。ここでは４グループとして、遺伝子を発現パターンで分類してみよう。cutree関数を使うと階層的クラスタリングの結果に基づいてグルーピングしてくれる。
 
-<code>
+```R
 > mycl <- cutree(hcl.genes, k=4)
 > head(mycl)
 AT2G34430.1 AT1G29920.1 AT5G54770.1 AT3G54890.1 AT1G29910.1 AT2G34420.1
@@ -283,15 +287,15 @@ AT2G34430.1 AT1G29920.1 AT5G54770.1 AT3G54890.1 AT1G29910.1 AT2G34420.1
 mycl
  1  2  3  4
 36 82 57 25
-</code>
+```
 
 このグルーピング結果も合わせてヒートマップ図に描画する。
 
-<code>
+```R
 mycolhc <- rainbow(length(unique(mycl)), start=0.1, end=0.9)
 mycolhc <- mycolhc[as.vector(mycl)]
 
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none", Rowv=as.dendrogram(hcl.genes), RowSideColors=mycolhc )
-</code>
+```
 
 {{:git2019a:prac3-heatmap3.png?600|}}
