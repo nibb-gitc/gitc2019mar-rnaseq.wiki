@@ -228,6 +228,7 @@ MDS plot はサンプル間の関係性を可視化する。これは unsupervis
 ```R
 plotMDS(dat)
 ```
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2019mar-rnaseq/master/images4wiki/prac3_MDSplot.png" width="480">
 
 ### DEG analysis
 
@@ -262,7 +263,7 @@ heatmapColors <- colorpanel(40, low="blue", high="yellow")
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none")
 ```
 
-{{:git2019a:prac3-heatmap1.png?600|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2019mar-rnaseq/master/images4wiki/prac3-heatmap1.png" width="480">
 
 heatmap.2のdefaultではクラスタリングにユークリッド距離が使われる。遺伝子のクラスタリングに相関係数 (Pearson correlation coefficient) を使って、ヒートマップ・クラスタリングをやり直してみよう。
 
@@ -271,7 +272,7 @@ hcl.genes <- hclust(as.dist(1-cor(t(logcpm.top200))))
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none", Rowv=as.dendrogram(hcl.genes) )
 ```
 
-{{:git2019a:prac3-heatmap2.png?600|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2019mar-rnaseq/master/images4wiki/prac3-heatmap2.png" width="480">
 
 最初に書いたヒートマップよりクラスタリングがよりリーズナブルになっているように見える。
 
@@ -298,4 +299,4 @@ mycolhc <- mycolhc[as.vector(mycl)]
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none", Rowv=as.dendrogram(hcl.genes), RowSideColors=mycolhc )
 ```
 
-{{:git2019a:prac3-heatmap3.png?600|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2019mar-rnaseq/master/images4wiki/prac3-heatmap3.png" width="480">
