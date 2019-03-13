@@ -1,6 +1,6 @@
 # Case study 3: Transcript-based RNA-Seq pipeline (alignment-free)
 
-アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）,4D sample (2days dark condition後引き続き 2days dark conditionで生育させたもの) の３条件、それぞれbiological replicates を３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスした(MiSeq)。
+シロイヌナズナ(_Arabidopsis thaliana_)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）,4D sample (2days dark condition後引き続き 2days dark conditionで生育させたもの) の３条件、それぞれbiological replicates を３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスした(MiSeq)。
 
 これらのシーケンスファイルは、DDBJ/DRAに登録されている。公的データベースに登録されているNGSデータを取得して解析するパイプラインを学ぶために、sratools を使ってデータを取得するステップから実習する。また、この演習では、alignment-free のTranscript-base のパイプラインで解析を進める。３条件以上のRNAseq解析の例として、MDS plot やクラスタリング、ヒートマップ描画などの多変量解析も学ぶ。
 
@@ -15,8 +15,7 @@
 
 Reference
 
-* transcript sequence: 
-    gene annotation: genes.gtf
+* transcript sequence: Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa （シロイヌナズナのトランスクリプト。１遺伝子１トランスクリプトの代表配列。詳細は後述。）
     
 Reads
 
@@ -26,6 +25,11 @@ Software
 
     salmon (installed)
     edgeR (installed)
+
+（注）トレーニングコースの演習用Macでsalmonを実行するためには、作業ディレクトリで以下のコマンドを実行する必要があります。（最初の一度で良い）。（他にインストールされているソフトウェアと必要とされるpythonのバージョンが異なるため）。
+```
+pyenv local miniconda3-4.3.30
+```
 
 ## Setup
 
@@ -78,6 +82,10 @@ DRR168794	2D2L_rep3     2D2L
 
 ```sh
 prefetch -v DRR168786
+```
+一括ダウンロードも可能
+```
+prefetch -v DRR168787 DRR168788 DRR168789 DRR168790
 ```
 
 sraフォーマットのファイルがダウンロードされる。ダウンロードされたファイルは、sratoolkitのデフォルト設定では、~/ncbi/public/sra に保存される。
