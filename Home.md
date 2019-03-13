@@ -88,7 +88,7 @@ Programing
 * [BioPerl] (http://bioperl.org)
 * [BioPython] (http://biopython.org/wiki/Main_Page)
 
-Gene Ontolofy
+Gene Ontology
 * [Gene Ontology Consortium](http://www.geneontology.org/)
 
 ### 参考図書
