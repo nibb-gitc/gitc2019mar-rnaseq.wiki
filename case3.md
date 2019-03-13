@@ -268,16 +268,23 @@ DEG遺伝子はいくつあるだろうか？
 
 ```R
 lrt.fdr.sorted <- topTags(lrt, n=nrow(dat)$table
-sum(lrt.sorted$FDR < 0.05)
-sum(lrt.sorted$FDR < 0.01)
+sum(lrt.fdr.sorted$FDR < 0.05)
+sum(lrt.fdr.sorted$FDR < 0.01)
 ```
 
 ## 多変量解析
 
 ### sampleの階層的クラスタリング
 
+MDS plot でサンプル間の関係性を可視化することができたが、ここでは階層的クラスタリングでサンプル間の関係性を捉えてみよう。
+
+ここではDEG遺伝子のみを使って、サンプルの階層的クラスタリングを行う。
+
 ```R
-> d2 = as.data.frame(t(dat.deg.logcpm))
+deg <- subset(lrt.fdr.sorted, lrt.fdr.sorted$FDR<0.01)
+logcpm <- cpm(dat, prior.count=1, log=TRUE)
+logcpm.deg <- logcpm[rownames(deg, ]
+> d2 = as.data.frame(t(logcpm.deg))
 > sampleTree = hclust(dist(d2), method="ward.D2")
 > plot(sampleTree, hang=0.05)
 ```
@@ -289,7 +296,7 @@ sum(lrt.sorted$FDR < 0.01)
 ```R
 top200 <- topTags(lrt, n=200)
 logcpm <- cpm(dat, prior.count=1, log=TRUE)
-logcpm.top200 <- logcpm.top200 <- logcpm[rownames(top200$table), ]
+logcpm.top200 <-  logcpm[rownames(top200$table), ]
 
 heatmapColors <- colorpanel(40, low="blue", high="yellow")
 heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none")
