@@ -186,13 +186,13 @@ salmon_out_DRR168794
 の９つのディレクトリが生成されそれらの下にsalmonの結果が保存されたと仮定して、以降進める。
 
 次にedgeR解析に持っていくために、カウントデータを抽出して一つのテーブルにまとめたい。
-quant.sf ファイルのNumReadsカラムのデータが必要なデータ。このカラムだけを取り出して、一つのテーブルにまとめる。いろんな方法が可能である。参考までにRubyのスクリプトを用意しておいた。
+quant.sf ファイルのNumReadsカラムのデータが必要なデータ。このカラムだけを取り出して、一つのテーブルにまとめる。いろんな方法が可能である。参考までにRubyのスクリプトを用意しておいた。(https://github.com/nibb-gitc/gitc2019mar-rnaseq/tree/master/scripts)
 
-* abundance_estimates_to_matrix.rb [included in ~/data/EX/prac3/]
-* abundance_estimates_to_matrix.rb.conf.yml
+* salmon_abundance_estimates_to_matrix.rb 
+* salmon_abundance_estimates_to_matrix.rb.conf.yml
 
 ```
-ruby abundance_estimates_to_matrix.rb abundance_estimates_to_matrix.rb.conf.yml > salmon.matrix.txt
+ruby salmon_abundance_estimates_to_matrix.rb salmon_abundance_estimates_to_matrix.rb.conf.yml > salmon.matrix.txt
 ```
 
 output: salmon.matrix.txt
