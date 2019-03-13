@@ -210,6 +210,15 @@ AT1G01030.1     2.000   1.000   0.000   2.000   2.000   0.000   0.000   0.000   
 
 ### Normalization
 
+ここからRでの解析。カレントディレクトリに移動する必要がある。GUIの場合、メニューの、その他＞作業ディレクトリの変更... 
+setwdコマンドも使える。
+[R]
+```R
+setwd("~/case3")
+```
+(作業ディレクトリが上記と異なる場合は各自の環境に合わせて入力すること)
+
+[R]
 ```R
 library(edgeR)
 tab <- read.delim("salmon.matrix.txt", comment.char="#", row.names=1, head=F)
@@ -250,15 +259,28 @@ dat <- estimateDisp(dat, design)
 fit <- glmFit(dat, design)
 lrt <- glmLRT(fit, coef=2:3)
 ```
+計算結果を確認しよう。
+```
+topTags(lrt)
+```
 
+DEG遺伝子はいくつあるだろうか？
+
+```R
+lrt.fdr.sorted <- topTags(lrt, n=nrow(dat)$table
+sum(lrt.sorted$FDR < 0.05)
+sum(lrt.sorted$FDR < 0.01)
+```
+
+## 多変量解析
+
+### sampleの階層的クラスタリング
 
 ```R
 > d2 = as.data.frame(t(dat.deg.logcpm))
 > sampleTree = hclust(dist(d2), method="ward.D2")
 > plot(sampleTree, hang=0.05)
 ```
-
-## 多変量解析
 
 ### heatmap
 
