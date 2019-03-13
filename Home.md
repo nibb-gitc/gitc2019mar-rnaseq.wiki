@@ -20,18 +20,18 @@
 
 ### 講義資料
 
-カラー版 PDF coming soon
+カラー版 PDF
 
-* [RNA-seq 入門 概論]
-* [NGS 基本フォーマットとツール 復習と補足]
-* [NGS 基本ツール：IGV]
-* [統計学入門]
-* [RNA-seq の解析パイプライン：基礎]
-* [RNA-seq：トランスクリプトベース]
-* [RNA-seq：ゲノムベース]
-* [多変量解析]
-* [RNA-seq：_de novo_]
-* [Gene Ontology 解析]
+* [RNA-seq 入門 概論](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/1-GITC1903-overview_HO.pdf)
+* [NGS 基本フォーマットとツール 復習と補足](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/2-NGS_advanced.pdf)
+* [NGS 基本ツール：IGV](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/3-IGV.pdf)
+* [統計学入門](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/4-statistics.pdf)
+* [RNA-seq の解析パイプライン：基礎](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/5-GITC1903-RNAseqPLbasic_HO.pdf)
+* [RNA-seq：トランスクリプトベース](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/6-GITC1903-RNAseqTranscriptBased_HO.pdf)
+* [RNA-seq：ゲノムベース](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/7-RNA-Seq_genome_base_2018.pdf)
+* [多変量解析](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/8-multivariable_anal.pdf)
+* [RNA-seq：_de novo_](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/9-GITC1903-RNAseqDeNovo_HO.pdf)
+* [Gene Ontology 解析](https://github.com/nibb-gitc/gitc2019mar-rnaseq/blob/master/textbook/10-GITC1903-Annot_GO_HO.pdf)
 
 講義資料の著作権は基礎生物学研究所に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 
 
