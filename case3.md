@@ -144,11 +144,11 @@ DRR168794_2.fastq  FASTQ   DNA    460,199  34,975,124       76       76       76
 ## Prepare reference transcripts
 
 tarsncrtip-base RNA-seq パイプラインで、referenceに何を使うかはとても重要です。ここでは、JGIのPhytozome
-(https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つなので、得られた結果の解釈がgene単位でやりやすいためです。
+(https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つ選ばれているので、得られた結果の解釈やその後の解析がgene単位でやりやすいためです。
 
 ```
 cp ~/data/EX/prac3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
-Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
+gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 ```
 
 これでreferenceとreadsの両方が準備完了です。
@@ -172,6 +172,7 @@ salmon quant \
 ```
 
 9 reads 全て同様に解析する。
+
 salmon_out_DRR168786
 salmon_out_DRR168787
 salmon_out_DRR168788
@@ -181,6 +182,7 @@ salmon_out_DRR168791
 salmon_out_DRR168792
 salmon_out_DRR168793
 salmon_out_DRR168794
+
 の９つのディレクトリが生成されそれらの下にsalmonの結果が保存されたと仮定して、以降進める。
 
 次にedgeR解析に持っていくために、カウントデータを抽出して一つのテーブルにまとめたい。
