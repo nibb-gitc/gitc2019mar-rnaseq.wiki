@@ -25,7 +25,7 @@
 
 09:00-09:50 RNAseq transcript-base 続き [重信]
 
-09:50-11:00 RNAseq de genome-base [山口]
+09:50-11:00 RNAseq genome-base [山口]
 
 11:00-11:15 (休憩)
 
