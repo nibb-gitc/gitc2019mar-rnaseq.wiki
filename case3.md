@@ -267,7 +267,7 @@ topTags(lrt)
 DEG遺伝子はいくつあるだろうか？
 
 ```R
-lrt.fdr.sorted <- topTags(lrt, n=nrow(dat)$table
+lrt.fdr.sorted <- topTags(lrt, n=nrow(dat))$table
 sum(lrt.fdr.sorted$FDR < 0.05)
 sum(lrt.fdr.sorted$FDR < 0.01)
 ```
@@ -288,6 +288,9 @@ d2 <- as.data.frame(t(logcpm.deg))
 sampleTree <- hclust(dist(d2), method="ward.D2")
 plot(sampleTree, hang=0.05)
 ```
+
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2019mar-rnaseq/master/images4wiki/prac3-sample_tree.png" width="480">
+
 MDS plot と同様、replicate間は非常に似ていることが確認できた。さらに、2Dと4Dがクラスターを形成しているが、全く光を当てない２条件が、光をあてる条件よりお互い似ているのはリーズナブルな結果といえよう。
 
 ### heatmap
