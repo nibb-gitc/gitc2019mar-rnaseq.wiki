@@ -2,17 +2,15 @@
 
 Trinity でRNA-seq readsをde novo assembling. 実戦演習1 [[case1]] でも使っているシーケンスデータを使って演習する。L1_R1.fastq　と　D1_R1.fastq　のRNA-seq reads をde novo アセンブルする。データの中身の説明については実戦演習２ [[case1]] のwiki pageを参照の事。
 
-TrinityはLinux上でのみ動作するので、本練習では、基生研のLinuxクラスターコンピュータシステムである、bias4にログインして練習する。
+TrinityはLinux上でのみ動作するので、本練習では、基生研のLinuxクラスターコンピュータシステムである、bias5にログインして練習する。
 
 ## Set up
 
 ### Software
 
-本解析に必要なソフトウェアは以下の通り。すべてbias5にインストール済みである。
+本解析に必要なソフトウェアは以下の通り。bias5にインストール済みである。
 
-* Trinity (インストール場所：/bio/package/Trinityrnaseq/2.4.0)
-
-注）bias5にはより新しいTrinityもインストールされているが、今回は2.4.0を使ってください。
+* Trinity 
 
 ### Data
 
@@ -45,7 +43,14 @@ $cd ex9
 Trinityへのパスを通すために、以下のコマンドを一度だけ実行すること。（bias5ではmoduleという仕組みを使ってTrinityのバージョン管理を行っているため。）
 
 ```
-$ module load Trinityrnaseq/2.4.0
+$ module load Trinityrnaseq
+```
+
+市場にロード出来たか、どのバージョンのTrinityが参照されるかを確認しておく。
+
+```
+$ Trinity --version
+Trinity version: Trinity-v2.8.4
 ```
 
 ### Input readsの準備
@@ -65,6 +70,8 @@ Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G >
 
 * --CPU, --max_memory は実行するコンピュータの環境によって変更する。--CPUの引数の値を増やせば、計算に使うCPUが増え計算時間は短縮できる。ただし、今回の演習では、多数の受講生が同時に解析するので、決して4以上には増やさない事。ちなみにこの条件で、計算に約1時間かかる。
 
+（共有の大型計算機を使う際は、本来はジョブキューイングシステムを使って計算をするべきである。今回はトレーニングコース用に特別にログインノードで直接実行することを可とする。）
+
 Result: trinity_out_dir ディレクトリ以下。"Trinity.fasta" が最終的なアセンブル結果。
 
 上のコマンドでは、標準出力とエラー出力をまとめて　run_trinitity.log　に保存するように指定している。(> run_trinitity.log 2>&1 の部分)。実行中に左記ログファイルの記録を追いかけながら見る為には tail -f を使う。
@@ -74,7 +81,7 @@ $ tail -f run_trinitity.log
 
 ## Inspect results
 
-アセンブリの善し悪しを評価する為にはいくつかの指標がある。基本的なものでは、コンティグの数、総塩基数、平均長、N50など。
+アセンブリの善し悪しを評価する為にはいくつかの指標がある。基本的なものでは、コンティグの数、総塩基数、平均長、N50など。論文では、遺伝子カタログの完全性の検証としてBUSCOなどが使われることが多い。
 
 1) コンティグの数がいくつあるか、UNIXのコマンドラインで調べよう。
 
