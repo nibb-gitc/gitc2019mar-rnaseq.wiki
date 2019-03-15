@@ -14,10 +14,18 @@ TrinityはLinux上でのみ動作するので、本練習では、基生研のLi
 
 ### Data
 
-実戦演習1のデータを使う。これらのデータはbias5のホームディレクトリ直下のdataディレクトリに保存してある。
+実戦演習1のデータを使う。
+  * ~/data/EX/prac1/IlluminaReads/L1_R1.fastq
+  * ~/data/EX/prac1/IlluminaReads/D1_R1.fastq
 
-* ~/data/EX/prac1/IlluminaReads/D1_R1.fastq
-* ~/data/EX/prac1/IlluminaReads/L1_R1.fastq
+これらのデータはbias5には置いていないので、各自のMacBookPro の~/data から、scp等を使って、bias5 にコピーしてください。
+
+(example)
+[Mac上での作業]
+```
+scp  ~/data/EX/prac1/IlluminaReads/D1_R1.fastq USER_NAME@bias5:
+```
+
 
 ### 準備
 
