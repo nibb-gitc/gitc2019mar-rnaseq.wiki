@@ -15,3 +15,8 @@ $ conda activate py27
 
 を実行してください。
 
+py27をもとに戻すには、 
+
+ $ conda deactivate 
+
+と入力してください。
