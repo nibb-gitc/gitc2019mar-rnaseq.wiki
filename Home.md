@@ -41,7 +41,7 @@
 
 ### サンプルデータ
 
-* [サンプルデータ] (will be provided after the course)
+* [サンプルデータ] comming soon
 
 ### Errata
 
