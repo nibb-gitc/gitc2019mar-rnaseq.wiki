@@ -41,7 +41,8 @@
 
 ### サンプルデータ
 
-* [サンプルデータ] comming soon
+* [サンプルデータ](http://www.nibb.ac.jp/cproom/gitc/gitc2019.html)
+* [NIBB GI トレーニングコース 2019春 準備編](https://github.com/nibb-unix/gitc201902-unix/wiki)
 
 ### Errata
 
