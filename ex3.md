@@ -113,7 +113,7 @@ plotなどのグラフィックス関数には、様々な引数を与えるこ�
 
 ```R
 > plot(log2(dat$m1 + 1), log2(dat$h1 + 1), col="DarkBlue", pch=16, cex=0.6, 
-       main="MA plot", xlab="m1", ylab="h1")
+       main="scatter plot", xlab="m1", ylab="h1")
 ```
 
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-scatterplot.jpg" width="240">
@@ -128,4 +128,3 @@ MS Excelで、m1とm2のscatter plot（散布図）を書いてみよう。こ�
 ヒント：xy軸ともに対数をとること。
 
 Tips: MS Excelの「条件付き書式」機能を使い、カウントデータの寡多をセルの色に反映させるように設定させると、ヒートマップに似た表示を実現できる。
-
