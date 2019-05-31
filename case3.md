@@ -35,8 +35,10 @@ pyenv local miniconda3-4.3.30
 
 case3 ディレクトリをつくり、以下の解析はその下で作業しよう。
 
+```
 $ mkdir case3
 $ cd case3
+```
 
 ## Download Illumina sequences
 
