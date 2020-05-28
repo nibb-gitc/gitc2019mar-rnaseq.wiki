@@ -67,7 +67,7 @@ columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right
 dev.off()
 ```
 出力されたプロットは以下の通りになる。
-
+![tanglegram_row](https://user-images.githubusercontent.com/5295133/83112755-97150d80-a101-11ea-88bc-15cef0e49315.png)
 
 ## ex6-2
 
