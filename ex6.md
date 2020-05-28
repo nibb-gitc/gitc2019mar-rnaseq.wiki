@@ -66,6 +66,7 @@ tanglegram(rowDendrogramList, common_subtrees_color_branches = TRUE,
 columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right="Cosine")
 dev.off()
 ```
+出力されたプロットは以下の通りになる。
 
 
 ## ex6-2
